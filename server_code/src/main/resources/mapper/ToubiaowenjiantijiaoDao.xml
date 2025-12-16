@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.ToubiaowenjiantijiaoDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.ToubiaowenjiantijiaoEntity" id="toubiaowenjiantijiaoMap">
+        <result property="xiangmumingcheng" column="xiangmumingcheng"/>
+        <result property="zhaobiaoxiangmu" column="zhaobiaoxiangmu"/>
+        <result property="zhaobiaobianhao" column="zhaobiaobianhao"/>
+        <result property="tupian" column="tupian"/>
+        <result property="zhaobiaorenxingming" column="zhaobiaorenxingming"/>
+        <result property="zhaobiaoshijian" column="zhaobiaoshijian"/>
+        <result property="zhaobiaowenjian" column="zhaobiaowenjian"/>
+        <result property="toubiaowenjian" column="toubiaowenjian"/>
+        <result property="toubiaorenzhanghao" column="toubiaorenzhanghao"/>
+        <result property="toubiaorenxingming" column="toubiaorenxingming"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.ToubiaowenjiantijiaoView" >
+
+		SELECT  toubiaowenjiantijiao.* FROM toubiaowenjiantijiao  toubiaowenjiantijiao 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.ToubiaowenjiantijiaoView" >
+		SELECT * FROM toubiaowenjiantijiao  toubiaowenjiantijiao <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+
+
+</mapper>

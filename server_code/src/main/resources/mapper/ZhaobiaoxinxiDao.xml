@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.ZhaobiaoxinxiDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.ZhaobiaoxinxiEntity" id="zhaobiaoxinxiMap">
+        <result property="xiangmumingcheng" column="xiangmumingcheng"/>
+        <result property="zhaobiaoxiangmu" column="zhaobiaoxiangmu"/>
+        <result property="zhaobiaobianhao" column="zhaobiaobianhao"/>
+        <result property="tupian" column="tupian"/>
+        <result property="zhaobiaoneirong" column="zhaobiaoneirong"/>
+        <result property="zhaobiaorenzhanghao" column="zhaobiaorenzhanghao"/>
+        <result property="zhaobiaorenxingming" column="zhaobiaorenxingming"/>
+        <result property="zhaobiaoshijian" column="zhaobiaoshijian"/>
+        <result property="storeupNumber" column="storeup_number"/>
+        <result property="clicktime" column="clicktime"/>
+        <result property="reversetime" column="reversetime"/>
+        <result property="zhaobiaowenjian" column="zhaobiaowenjian"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.ZhaobiaoxinxiView" >
+
+		SELECT  zhaobiaoxinxi.* FROM zhaobiaoxinxi  zhaobiaoxinxi 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.ZhaobiaoxinxiView" >
+		SELECT * FROM zhaobiaoxinxi  zhaobiaoxinxi <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+
+
+</mapper>
